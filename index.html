@@ -1,27 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Website</title>
-    <!-- Link your CSS file here -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sorry Puchu</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #1a1a1a; /* Darker background so the rain pops */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden; /* Prevents scrollbars from the falling emojis */
+      }
 
-    <header>
-        <h1>Welcome to My Website</h1>
-    </header>
+      /* --- Emoji Rain CSS --- */
+      .emoji-rain {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        user-select: none;
+        z-index: 0;
+        animation: fall linear forwards;
+      }
 
-    <main>
-        <p>This is a basic HTML template for your next project.</p>
-    </main>
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+        }
+      }
 
-    <footer>
-        <p>&copy; 2025 My Website</p>
-    </footer>
+      /* Login & Card Container Z-index to stay above rain */
+      #login-container,
+      #content-page {
+        position: relative;
+        z-index: 10;
+      }
 
-    <!-- Link your JavaScript file here -->
-    <script src="script.js"></script>
-</body>
+      /* UI Styles */
+      #login-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+      }
+
+      input {
+        padding: 10px;
+        width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      #content-page {
+        display: none;
+      }
+
+      .card {
+        background: white;
+        max-width: 400px;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border-left: 5px solid #007bff;
+      }
+
+      .error {
+        color: red;
+        font-size: 0.8rem;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login-container">
+      <h2>Restricted Access</h2>
+      <p>Please enter the password to continue:</p>
+      <input type="password" id="passwordField" placeholder="Password..." />
+      <br />
+      <button onclick="checkPassword()">Login</button>
+      <p id="error-message" class="error"></p>
+    </div>
+
+    <div id="content-page">
+      <div class="card">
+        <h3>Sorry!</h3>
+        <p>
+          Puchu sorry na baba, aap har choti si chiz ko leke ghussa krte ho, har
+          ek chiz ko muze tokte ho, mai kya kru bolo. khud hi har baar gussa
+          krke phone kaat deti ho baar baar. Bolti ho baar nhi krni kuch nhi mai
+          call krta hu uthati nhi ho aur mai kya bs ek baar kr diya muze bol rhi
+          ki tum kiye toh mai bhi krri hu. Aree kya kre bolo? Aise kroge toh
+          gussa aayega na muze bhi toh bura lgta hai, mai kya insaan nhi hu,
+          muze koi feelings nhi hai. Tum ghusse mei rhke kuch bhi bol deti ho
+          muze aur maine subha kya bol diya toh aab phone nhi utha rhi kuch nhi
+          kya kru yrrr mai. Aise hi sab hota hai toh marne ki feelings aati hai
+          kuch smjh nhi aata dimag ekdam kharab ho jata hai. Smjh hi nhi aata
+          kya kru. App kabhi toh mereko thoda smjo yrrr har baar bs tumne yeh
+          nhi kiya muze bura lgaa, tumne voh nhi kiya muze bura lgaa. Are har
+          chiz hi buri lagti hai tumko, kyu aisa hai kyu.
+        </p>
+        <p style="font-style: italic; color: #a42cb2; font-weight: bold">
+          Sorry baba please na maaf krdo muze mai gussa nhi krna chahta aap pe
+          please baba sorry bol rha na kaan pakadke soryy sorry sorrry
+        </p>
+        <hr />
+        <p style="font-style: italic; color: #666">
+          "Maaf krdo na puchu pleaseeeeeeeeeeeeeeeeeeeee "
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Password Logic
+      async function checkPassword() {
+        const password = document.getElementById("passwordField").value;
+        const errorMessage = document.getElementById("error-message");
+
+        const storedHash =
+          "808ec2215d89a1b66aafa8e153dbb96fb5dd1e1f8e32dc9e153f9cbc574e9cf5";
+
+        // Convert input to a hash
+        const msgUint8 = new TextEncoder().encode(password);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const hashHex = hashArray
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+
+        if (hashHex === storedHash) {
+          document.getElementById("login-container").style.display = "none";
+          document.getElementById("content-page").style.display = "block";
+        } else {
+          errorMessage.innerText = "Incorrect password!";
+        }
+      }
+
+      // --- Emoji Rain Logic ---
+      function createCryingEmoji() {
+        const emoji = document.createElement("div");
+        emoji.innerText = "😭🥺😔🥺😭";
+        emoji.classList.add("emoji-rain");
+
+        // Randomize position and speed
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = Math.random() * 2 + 3 + "s"; // Between 3-5 seconds
+        emoji.style.opacity = Math.random();
+
+        document.body.appendChild(emoji);
+
+        // Remove emoji after it falls to keep the DOM clean
+        setTimeout(() => {
+          emoji.remove();
+        }, 5000);
+      }
+
+      // Start the rain
+      setInterval(createCryingEmoji, 150);
+    </script>
+  </body>
 </html>
